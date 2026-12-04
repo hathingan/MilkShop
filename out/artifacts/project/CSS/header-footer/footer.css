@@ -1,0 +1,66 @@
+* {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+    color: white;
+}
+ul {
+    list-style: none;
+}
+/* Chỉ link trong footer — tránh đè màu nội dung trang */
+footer a {
+    text-decoration: none;
+    color: white;
+}
+.container{
+
+}
+#footer {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1c2331;
+    /*padding: 0;*/
+    text-align: center;
+    width: 100%;
+}
+.sologan {
+    margin-top: 10px;
+}
+.sologan li {
+    margin-top: 10px;
+}
+.lien-he {
+    margin: 10px 0;
+}
+
+.lien-he ul {
+    padding-left: 0;
+}
+.lien-he li {
+    margin-top: 10px;
+    margin-left: 0;
+    text-align: left;
+}
+.mang-xa-hoi li {
+    margin-right: 10px;
+}
+.mang-xa-hoi {
+    margin-left: 50px;
+    display: flex;
+}
+.huongdan {
+    margin-top: 15px;
+}
+.huongdan li {
+    padding-left: 0;
+    text-align: left;
+    margin-bottom: 10px;
+}
+.huongdan a:hover {
+    color: #fbd020;
+}

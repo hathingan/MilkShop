@@ -1,0 +1,78 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'vn.edu.hcmuaf.fit'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// Cấu hình UTF-8 cho quá trình biên dịch Java
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Servlet API 4.0.1 cho Tomcat 9
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+    providedCompile 'javax.servlet.jsp:javax.servlet.jsp-api:2.3.3'
+
+    // JSTL 1.2 chuẩn javax cho Tomcat 9
+    implementation 'jstl:jstl:1.2'
+    implementation 'taglibs:standard:1.1.2'
+
+    // Apache POI (Đọc/Ghi Excel .xlsx & .xls)
+    implementation 'org.apache.poi:poi:5.2.5'
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.0-M2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.0-M2'
+
+    // MySQL Driver
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
+
+    // JDBI
+    implementation 'org.jdbi:jdbi3-core:3.47.0'
+
+    // Twilio
+    implementation 'com.twilio.sdk:twilio:9.3.0'
+
+    // Google APIs
+    implementation 'com.google.api-client:google-api-client:1.32.1'
+    implementation 'com.google.oauth-client:google-oauth-client-jetty:1.32.1'
+    implementation 'com.google.apis:google-api-services-oauth2:v2-rev157-1.25.0'
+    implementation 'com.google.http-client:google-http-client-jackson2:1.42.3'
+
+    // HTTP Client
+    implementation 'org.apache.httpcomponents.client5:httpclient5-fluent:5.4.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:1.7.36'
+
+    // JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Mail
+    implementation 'com.sun.mail:javax.mail:1.6.2'
+
+    // BCrypt
+    implementation 'org.mindrot:jbcrypt:0.4'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+war {
+    archiveFileName = "${project.name}.war"
+}

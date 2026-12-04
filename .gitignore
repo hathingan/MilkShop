@@ -1,0 +1,35 @@
+# Default ignored files
+/shelf/
+/.idea/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+# IntelliJ
+.idea/
+
+# Maven build
+target/
+
+# SmartTomcat (IntelliJ)
+project/.smarttomcat/
+
+src/main/resources/db.properties
+# Logs
+*.log
+
+# OS
+.DS_Store
+# Gradle
+.gradle/
+build/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+.env
+**/.env

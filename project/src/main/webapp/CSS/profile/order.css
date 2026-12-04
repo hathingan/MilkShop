@@ -1,0 +1,542 @@
+:root {
+    /* Đồng bộ header site (#ed1164) + hồng nhạt như mockup */
+    --accent: #ed1164;
+    --accent-soft: #fff0f5;
+    --accent-muted: #ffe4ef;
+    --pink-50: #fff8fb;
+    --pink-100: #ffe8f1;
+    --gray-50: #f8f9fc;
+    --gray-100: #f1f2f7;
+    --gray-200: #e8ebf2;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #1f2937;
+    --white: #ffffff;
+    --radius-lg: 14px;
+    --radius-md: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--gray-700);
+    background:
+        radial-gradient(ellipse 120% 80% at 50% -10%, #ffe8f0 0%, transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(255, 232, 241, 0.9) 0%, transparent 45%),
+        linear-gradient(180deg, #fff5f8 0%, #faf8fb 45%, #f6f7fb 100%);
+}
+
+/* Sidebar & layout moved to profile-sidebar.css (shared) */
+
+.order-content-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 24px rgba(17, 24, 39, 0.06);
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    border: 1px solid rgba(237, 17, 100, 0.06);
+    overflow: hidden;
+}
+
+.order-card-header {
+    padding: 18px 22px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--gray-100);
+    background: var(--white);
+}
+
+.order-card-title {
+    margin: 0;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--gray-700);
+}
+
+.date-filter {
+    height: 44px;
+    min-width: min(100%, 300px);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200);
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gray-600);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.date-filter i {
+    font-size: 14px;
+    color: var(--gray-500);
+}
+
+.date-filter input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--gray-700);
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    width: 100%;
+}
+
+.order-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-bottom: 1px solid var(--gray-200);
+    margin: 12px 0 0;
+    padding: 0 8px;
+}
+
+.tab-item {
+    border: 0;
+    background: transparent;
+    color: var(--gray-600);
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 14px 6px 12px;
+    cursor: pointer;
+    position: relative;
+}
+
+.tab-item:hover {
+    color: var(--gray-700);
+}
+
+.tab-item.active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.tab-item.active::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    bottom: -1px;
+    width: 84%;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 24px 48px;
+    min-height: 320px;
+}
+
+.empty-illustration {
+    width: 140px;
+    height: 120px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.empty-illustration .screen {
+    position: absolute;
+    left: 8px;
+    top: 28px;
+    width: 104px;
+    height: 66px;
+    border: 4px solid #d1d5db;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+.empty-illustration .screen::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -14px;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d1d5db;
+}
+
+.empty-illustration .mascot {
+    position: absolute;
+    right: 14px;
+    top: 34px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #ffffff 0 22%, #ffb3d1 23% 100%);
+    border: 3px solid var(--accent);
+    box-shadow: 0 4px 10px rgba(237, 17, 100, 0.2);
+}
+
+.empty-illustration .mascot::before,
+.empty-illustration .mascot::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.empty-illustration .mascot::before {
+    left: 10px;
+}
+
+.empty-illustration .mascot::after {
+    right: 10px;
+}
+
+.empty-illustration .magnifier {
+    position: absolute;
+    right: 0;
+    top: 66px;
+    width: 28px;
+    height: 28px;
+    border: 4px solid var(--accent);
+    border-radius: 50%;
+    background: rgba(237, 17, 100, 0.06);
+}
+
+.empty-illustration .magnifier::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 5px;
+    border-radius: 99px;
+    transform: rotate(42deg);
+    right: -10px;
+    bottom: -4px;
+    background: var(--accent);
+}
+
+.empty-state h3 {
+    margin: 0;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--gray-700);
+}
+
+.empty-state p {
+    margin: 10px auto 0;
+    max-width: 420px;
+    color: var(--gray-600);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+@media (max-width: 1024px) {
+    .order-content-card {
+        min-height: 480px;
+    }
+
+    .logout-btn {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .date-filter {
+        min-width: 100%;
+    }
+
+    .order-tabs {
+        overflow-x: auto;
+        grid-template-columns: repeat(6, minmax(110px, 1fr));
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-item {
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .empty-state h3 {
+        font-size: 1.25rem;
+    }
+
+    .empty-state p {
+        font-size: 0.875rem;
+    }
+}
+
+/* Bảng đơn hàng (API) */
+.profile-order-error {
+    margin: 0 20px 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: #fef2f2;
+    color: #b42318;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.profile-order-error.is-hidden {
+    display: none;
+}
+
+.order-table-wrap {
+    width: 100%;
+    padding: 8px 20px 24px;
+    overflow-x: auto;
+}
+
+.order-table-wrap.is-hidden {
+    display: none;
+}
+
+.order-table-wrap table {
+    width: 100%;
+    min-width: 1320px;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 0.875rem;
+}
+
+.order-table-wrap col.col-order-code { width: 16%; }
+.order-table-wrap col.col-order-status { width: 13%; }
+.order-table-wrap col.col-payment { width: 26%; }
+.order-table-wrap col.col-total { width: 10%; }
+.order-table-wrap col.col-created { width: 14%; }
+.order-table-wrap col.col-actions { width: 21%; }
+
+.order-table-wrap th,
+.order-table-wrap td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    text-align: left;
+    vertical-align: top;
+}
+
+.order-table-wrap th:nth-child(1),
+.order-table-wrap td:nth-child(1),
+.order-table-wrap th:nth-child(4),
+.order-table-wrap td:nth-child(4),
+.order-table-wrap th:nth-child(6),
+.order-table-wrap td:nth-child(6) {
+    white-space: nowrap;
+}
+
+.order-table-wrap th {
+    background: var(--gray-50);
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.order-table-wrap .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.order-table-wrap .due-cell {
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+    white-space: nowrap;
+}
+
+.order-table-wrap .due-hint {
+    white-space: normal;
+    line-height: 1.4;
+    color: var(--gray-600);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.order-table-wrap .pending {
+    background: #f59e0b;
+}
+
+.order-table-wrap .confirmed {
+    background: #2563eb;
+}
+
+.order-table-wrap .shipping {
+    background: #8b5cf6;
+}
+
+.order-table-wrap .delivered {
+    background: #16a34a;
+}
+
+.order-table-wrap .cancelled {
+    background: #dc2626;
+}
+
+.order-table-wrap .btn-detail {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.order-table-wrap .btn-detail:hover {
+    text-decoration: underline;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-cancel-order {
+    border: 1px solid #fecaca;
+    background: #fff;
+    color: #dc2626;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-cancel-order:hover {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+}
+
+.btn-cancel-order:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pm-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.pm-badge.pm-cod {
+    background: #fff7ed;
+    color: #9a3412;
+    border-color: #fed7aa;
+}
+.pm-badge.pm-bank {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+.pm-badge.pm-vnpay {
+    background: #f0fdf4;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+.pm-badge.pm-default {
+    background: #f3f4f6;
+    color: #4b5563;
+    border-color: #e5e7eb;
+}
+
+.order-table-wrap .pay-st {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.order-table-wrap .pay-st-na {
+    color: var(--gray-500);
+    font-weight: 500;
+}
+.order-table-wrap .pay-st-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+.order-table-wrap .pay-st-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+.order-table-wrap .pay-st-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.order-table-wrap .pay-st-expired {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+.order-table-wrap .pay-st-refunded {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.payment-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.payment-cell__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.payment-cell__due {
+    font-size: 0.8125rem;
+    color: var(--gray-600);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn-pay-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7eb3 0%, var(--accent) 100%);
+    color: #fff;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    box-shadow: 0 4px 10px rgba(237, 17, 100, 0.25);
+    transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-pay-now:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(237, 17, 100, 0.35);
+    text-decoration: none;
+    color: #fff;
+}
+.btn-pay-now i { font-size: 12px; }
+
+.empty-state.is-hidden {
+    display: none;
+}

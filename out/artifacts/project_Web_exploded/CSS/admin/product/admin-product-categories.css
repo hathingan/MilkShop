@@ -1,0 +1,578 @@
+/* ===================================================
+   admin-product-categories.css
+   Modern premium design for Brand & Category management
+   =================================================== */
+
+/* ── Page wrapper ── */
+.catalog-page {
+  min-height: 100vh;
+  padding: 32px 36px 48px;
+  background: linear-gradient(160deg, #f0f4ff 0%, #f7f8fc 50%, #eef2f7 100%);
+  overflow-y: auto;
+}
+
+.catalog-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* ── Single-column grid (Thương hiệu trên, Danh mục dưới) ── */
+.catalog-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Panel card ── */
+.catalog-panel {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.04),
+    0 20px 40px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.catalog-panel:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+/* ── Panel header with gradient ── */
+.catalog-panel__header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+  border-bottom: none;
+}
+
+/* Category panel gets a different accent */
+.catalog-panel[data-module="category"] .catalog-panel__header {
+  background: linear-gradient(135deg, #065f46 0%, #059669 60%, #10b981 100%);
+}
+
+.catalog-panel__header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ── "Thêm mới" button in header ── */
+.catalog-panel__header .btn-primary {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  padding: 9px 16px;
+}
+
+.catalog-panel__header .btn-primary:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Editor (add/edit form) ── */
+.catalog-editor {
+  margin: 20px 24px 4px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  box-shadow:
+    0 2px 8px rgba(37, 99, 235, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: slideDown 0.22s ease;
+}
+
+.catalog-panel[data-module="category"] .catalog-editor {
+  border-color: #d1fae5;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  box-shadow:
+    0 2px 8px rgba(5, 150, 105, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.catalog-editor.is-hidden {
+  display: none;
+}
+
+/* Editor header ── */
+.catalog-editor__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e0eeff;
+  border-radius: 12px 12px 0 0;
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.catalog-panel[data-module="category"] .catalog-editor__header {
+  border-bottom-color: #d1fae5;
+  background: rgba(5, 150, 105, 0.04);
+}
+
+.catalog-editor__header h2 {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.catalog-panel[data-module="category"] .catalog-editor__header h2 {
+  color: #065f46;
+}
+
+/* ── Form inside editor ── */
+.catalog-form {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 14px 20px;
+  padding: 20px 20px 12px;
+  align-items: center;
+}
+
+.catalog-form label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.catalog-form label span {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.catalog-form input,
+.catalog-form select {
+  width: 100%;
+  min-height: 40px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: #111827;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.catalog-form input:focus,
+.catalog-form select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.catalog-panel[data-module="category"] .catalog-form input:focus,
+.catalog-panel[data-module="category"] .catalog-form select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.catalog-form input::placeholder {
+  color: #9ca3af;
+}
+
+/* ── Editor action buttons ── */
+.catalog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 4px 20px 18px;
+}
+
+/* ── List section title ── */
+.catalog-list-title {
+  padding: 20px 28px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-list-title h2 {
+  margin: 0;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalog-list-title h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2563eb, #3b82f6);
+}
+
+.catalog-panel[data-module="category"] .catalog-list-title h2::before {
+  background: linear-gradient(180deg, #059669, #10b981);
+}
+
+/* ── Table wrapper (scrollable) ── */
+.catalog-table-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+  border-top: 1px solid #f1f5f9;
+  margin: 0 0 8px;
+}
+
+/* Scrollbar styling */
+.catalog-table-wrap::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.catalog-table-wrap::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+.catalog-table-wrap::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* ── Table ── */
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 14px;
+}
+
+.catalog-table thead tr {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.catalog-table th {
+  padding: 13px 16px;
+  text-align: left;
+  background: #f8fafc;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.catalog-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #1f2937;
+}
+
+.catalog-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.catalog-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.catalog-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ID column */
+.catalog-table td:first-child {
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Name (strong) */
+.catalog-table td strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Slug (code) */
+.catalog-table td code {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+/* ── Logo / icon image cell ── */
+.brand-logo-cell {
+  width: 52px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.brand-logo-cell img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ── "Gốc" badge ── */
+.badge-goc {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Row action buttons ── */
+.row-actions {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.row-btn {
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.row-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.row-btn + .row-btn {
+  margin-left: 6px;
+}
+
+.row-btn-edit {
+  background: #2563eb;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+}
+
+.row-btn-edit:hover {
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.4);
+}
+
+.row-btn-delete {
+  background: #ef4444;
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.3);
+}
+
+.row-btn-delete:hover {
+  box-shadow: 0 5px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* ── Generic button base ── */
+.btn {
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary,
+.btn-blue {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover,
+.btn-blue:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-green {
+  background: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.btn-green:hover {
+  background: #047857;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-red {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.btn-red:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  background: #f3f4f6;
+  color: #374151;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.btn-light:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* ── Ghost (close) button ── */
+.ghost-btn {
+  min-height: 32px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 7px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #6b7280;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.ghost-btn:hover {
+  background: #f9fafb;
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+/* ── Empty-state helper (future use) ── */
+.catalog-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* ── Responsive breakpoints ── */
+
+
+@media (max-width: 900px) {
+  .catalog-page {
+    padding: 24px 20px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-page {
+    padding: 16px 12px 28px;
+  }
+
+  .catalog-panel__header {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .catalog-panel__header h1 {
+    font-size: 19px;
+  }
+
+  .catalog-form {
+    grid-template-columns: 1fr;
+    gap: 8px 0;
+  }
+
+  .catalog-form label {
+    text-align: left;
+    margin-top: 6px;
+  }
+
+  .catalog-actions {
+    justify-content: stretch;
+    flex-wrap: wrap;
+  }
+
+  .catalog-actions .btn {
+    flex: 1 1 100px;
+  }
+
+  .catalog-list-title {
+    padding: 16px 20px 8px;
+  }
+}

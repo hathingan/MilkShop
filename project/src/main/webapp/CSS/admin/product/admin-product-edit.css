@@ -1,0 +1,135 @@
+/* ================================
+   admin-product-edit.css
+   Chỉ chứa style BỔ SUNG cho trang edit
+   (tái sử dụng admin-product-create.css)
+================================ */
+
+/* ---- Alert success ---- */
+.alert-success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+/* ---- Tồn kho readonly ---- */
+.stock-readonly {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stock-value {
+    font-weight: 700;
+    font-size: 15px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.stock-value.ok  { color: #15803d; }
+.stock-value.low { color: #b45309; }
+.stock-value.out { color: #b91c1c; }
+
+.stock-adjust-link {
+    color: #9ca3af;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+}
+
+.stock-adjust-link:hover {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+/* ---- Đã bán readonly ---- */
+.sold-readonly {
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ---- Inventory locked notice ---- */
+.inventory-locked-notice {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inventory-locked-notice i {
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.inventory-locked-notice a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.inventory-locked-notice a:hover {
+    text-decoration: underline;
+}
+
+/* ---- Empty variant cell ---- */
+.variant-empty-cell {
+    text-align: center;
+    padding: 40px !important;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.variant-empty-cell i {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+    color: #d1d5db;
+}
+
+/* ---- Meta info card ---- */
+.meta-body {
+    padding: 12px 24px;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.meta-row:last-child {
+    border-bottom: none;
+}
+
+.meta-row span {
+    color: #9ca3af;
+}
+
+.meta-row strong {
+    color: #374151;
+    font-weight: 600;
+}
+
+/* ---- Variant table: cột tồn kho và đã bán không cần min-width lớn ---- */
+.variant-table th:nth-child(7),
+.variant-table th:nth-child(8),
+.variant-table td:nth-child(7),
+.variant-table td:nth-child(8) {
+    text-align: center;
+    white-space: nowrap;
+}

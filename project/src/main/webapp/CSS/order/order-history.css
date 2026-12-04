@@ -1,0 +1,148 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.order-page {
+    min-height: calc(100vh - 250px);
+    padding: 24px 0 40px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #eee;
+    font-weight: 700;
+    font-size: 22px;
+    color: #111827;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #fafafa;
+}
+
+.empty,
+.error {
+    padding: 28px 20px;
+    color: #555;
+}
+
+.error {
+    color: #b42318;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #fff;
+}
+
+.pending {
+    background: #f59e0b;
+}
+
+.confirmed {
+    background: #2563eb;
+}
+
+.shipping {
+    background: #8b5cf6;
+}
+
+.delivered {
+    background: #16a34a;
+}
+
+.cancelled {
+    background: #dc2626;
+}
+
+.btn {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.order-tracking-summary {
+    margin-top: 6px;
+    max-width: 220px;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.order-tracking-summary::before {
+    content: "Giao hàng: ";
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.order-tracking-summary--empty {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.order-tracking-summary--SHIPPING,
+.order-tracking-summary--DELIVERING {
+    color: #6d28d9;
+}
+
+.order-tracking-summary--DELIVERED,
+.order-tracking-summary--PICKED_UP_BY_CUSTOMER {
+    color: #15803d;
+}
+
+.order-tracking-summary--READY_FOR_PICKUP {
+    color: #0369a1;
+}
+
+.is-hidden {
+    display: none;
+}
+
+.empty {
+    text-align: center;
+}
+
+.empty-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.empty-sub {
+    font-size: 14px;
+    color: #6b7280;
+}

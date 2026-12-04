@@ -1,0 +1,198 @@
+:root {
+  --pink-100: #ffe7f1;
+  --pink-200: #ffd2e4;
+  --pink-500: #ff2f82;
+  --gray-100: #f4f5f9;
+  --gray-150: #eceff5;
+  --gray-200: #dde2ec;
+  --gray-500: #7f8797;
+  --gray-700: #2a3346;
+  --white: #ffffff;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  color: var(--gray-700);
+  background:
+    radial-gradient(circle at 8% 8%, #ffe9f4 0, #ffe9f4 9%, transparent 40%),
+    radial-gradient(circle at 90% 86%, #ffe7f2 0, #ffe7f2 10%, transparent 42%),
+    linear-gradient(180deg, #fafafe 0%, #f4f5fa 100%);
+}
+
+/* Sidebar & layout moved to profile-sidebar.css (shared) */
+
+.info-content-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 24px rgba(24, 34, 59, 0.06);
+  padding: 30px 48px 36px;
+  min-height: 360px;
+}
+
+.content-title {
+  margin: 0 0 22px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #283147;
+}
+
+.gender-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.radio-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  color: #2f3850;
+  cursor: pointer;
+}
+
+.radio-item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-dot {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid #cbd3e2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.radio-dot::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: transparent;
+  transition: 0.2s ease;
+}
+
+.radio-item input:checked + .radio-dot {
+  border-color: var(--pink-500);
+}
+
+.radio-item input:checked + .radio-dot::after {
+  background: var(--pink-500);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 15px;
+  color: #647089;
+}
+
+.field-label strong {
+  color: var(--pink-500);
+}
+
+.field-group input {
+  width: 100%;
+  height: 58px;
+  border-radius: 14px;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  padding: 0 18px;
+  font-size: 18px;
+  color: #2c364a;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.field-group input:focus {
+  border-color: #ff8eba;
+  box-shadow: 0 0 0 3px rgba(255, 47, 130, 0.12);
+}
+
+.field-group input[readonly] {
+  background: var(--gray-100);
+  color: #525d72;
+}
+
+.field-group input[type="date"] {
+  padding-right: 18px;
+}
+
+.submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.update-btn {
+  width: 290px;
+  height: 62px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f3f4f8 0%, #e9ecf4 100%);
+  color: #7a8394;
+  font-size: 32px;
+  font-weight: 500;
+  font-family: "Be Vietnam Pro", sans-serif;
+  box-shadow: 0 5px 10px rgba(18, 28, 48, 0.08);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.update-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+@media (max-width: 1280px) {
+  .content-title {
+    font-size: 24px;
+  }
+
+  .radio-item {
+    font-size: 18px;
+  }
+
+  .field-group input {
+    font-size: 16px;
+  }
+
+  .update-btn {
+    font-size: 28px;
+    width: 250px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .info-content-card {
+    padding: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
